@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MicroDuck 具身智能寒假营 · 清华大学 · 三天机器人实践</title>
+<meta name="description" content="亲手组装 MicroDuck，体验强化学习与 AI 智能体。三天、每人一台，从训练步态到设计机器人任务。">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/camp.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#home">跳至正文</a>
+<header class="mast"><div class="wrap navline">
+<a href="#home" class="brand" aria-label="MicroDuck 寒假营首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 47" aria-hidden="true"><path d="M3 32C3 13 12 3 29 3s26 9 27 28v5H3Z" fill="white" stroke="#11243b" stroke-width="4.5" stroke-linejoin="round"/><path d="M3 34h53v6q0 4-4 4H7q-4 0-4-4Z" fill="#ff6a17" stroke="#11243b" stroke-width="3.8" stroke-linejoin="round"/><circle cx="25" cy="20" r="12" fill="#ff6416"/><circle cx="25" cy="20" r="7.6" fill="#10243c"/><circle cx="22.5" cy="17.5" r="2.4" fill="white"/><rect x="41" y="20" width="8" height="4" rx="2" fill="#11243b"/></svg>MicroDuck</a>
+<nav aria-label="主导航" id="nav">
+<a href="#home" aria-current="location">营地首页</a><a href="#courses">核心课程</a><a href="#lab">互动实验室</a><a href="#hardware">硬件实拍</a><a href="#days">三天日程</a><a href="#faq">常见问题</a>
+</nav>
+<div class="navtools"><button class="pill orange top-action" data-open="info">报名信息 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button><button class="menu" type="button" aria-expanded="false" aria-label="展开菜单" aria-controls="nav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+</div></header>
+<main>
+<section id="home" aria-label="营地首页">
+<div class="sky"><img fetchpriority="high" alt="冬日校园中迈步的白橙色双足机器人 MicroDuck，课程概念图" src="assets/campus.webp"></div>
+<div class="wrap intro">
+<div class="intro-inner">
+<div class="winter"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20m-4-18 4 4 4-4M8 20l4-4 4 4M3 7l18 10M3 11l5-1-1-5m10 14-1-5 5-1M3 17 21 7M7 19l1-5-5-1m18-2-5-1 1-5"/></svg><span>WINTER CAMP</span><i></i>青少年机器人实践营</div>
+<h1><span class="bigbrand">MicroDuck</span>具身智能<em>寒假营</em></h1>
+<p class="tagline">亲手组装机器人，训练它走稳，再用大模型教它找路。</p>
+<div class="details"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.4-8 12-8 12S4 15.4 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.9"/></svg>清华大学</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6M17 2v6M3 11h18M7.5 16H8m3.7 0h.5m3.7 0h.5"/></svg>寒假 · 3 天</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M1.5 21v-1a7.5 5.5 0 0 1 15 0v1M16 4c4 0 5 7 0 8m2 3c3 1 4 2 4 6"/></svg>每人一台</span></div>
+<div class="row intro-cta">
+<a class="pill orange" href="#courses">探索课程 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 13l8 8 8-8"/></svg></a>
+<button class="pill light" data-open="movie"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><path d="M10 8.7v6.6l5.2-3.3Z" fill="currentColor" stroke-width="1.3"/></svg> 观看宣传片 <small>02:58</small></button>
+</div>
+</div>
+</div>
+<a class="robot-tag" href="#hardware" aria-label="了解 MicroDuck 的硬件结构"><span class="beacon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-8-8h16"/></svg></span><span>探索硬件</span></a>
+</section>
+<section class="wrap course-pad" id="courses">
+<div class="heading center"><div class="kicker">CORE COURSES</div><h2>两大核心课程</h2><p class="course-line">具身智能从“走到黄旗旁”学起。大模型读懂任务，步态策略控制关节。<br>每走一段，机器人都要重新观察，判断下一步该怎么走。</p></div>
+<div class="courses">
+<a class="course rl-card" href="#lab-rl">
+<div class="course-copy"><span class="course-mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c2-6-1-9 0-12 1-4 6-3 6 1l-1 9Zm1 3 3-1v2l-3 1Zm10-6c-1-4-1-6 0-8 3-3 7-1 7 3 0 2-2 4-2 7Zm1 3 4 1-1 2-3-1Z"/></svg> RL</span><h3>强化学习</h3>
+<p>从关节角度看懂一步路。<br>调整奖励，让它走稳、停准。</p>
+<strong>体验步态训练 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M13 4l8 8-8 8"/></svg></strong></div>
+<div class="course-art step-art" aria-hidden="true">
+<svg viewBox="0 0 295 295" fill="none">
+ <image href="assets/course-rl.webp" width="295" height="295"/>
+ <path d="M158 71L198 144L186 228" stroke="#ef591d" stroke-width="2" stroke-dasharray="5 4"/>
+ <g fill="white" stroke="#e85013" stroke-width="3"><circle cx="158" cy="71" r="6"/><circle cx="198" cy="144" r="6"/><circle cx="186" cy="228" r="6"/></g>
+ <path d="M177 107A41 41 0 0 0 192 184" stroke="#fb6519" stroke-width="2"/>
+ <path d="M195 145L135 125H55" stroke="#ea5417" stroke-width="1.2"/><text x="55" y="116" font-size="14" font-weight="700" fill="#983000">膝关节</text>
+</svg></div></a>
+<a class="course ai-card" href="#lab-agent">
+<div class="course-copy"><span class="course-mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="17" cy="5" r="3"/><circle cx="17" cy="19" r="3"/><path d="m7.6 10.4 6.8-3.9M7.6 13.6l6.8 3.9M17 8v8"/></svg> AGENTIC AI</span><h3>大模型与智能体</h3>
+<p>同一张图，换一句提示词。<br>绕开红球，还是先问你？</p>
+<strong>体验提示词实验 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M13 4l8 8-8 8"/></svg></strong></div>
+<div class="course-art think-art" aria-hidden="true">
+<svg viewBox="590 0 941 941" preserveAspectRatio="xMidYMid slice" fill="none">
+ <image href="assets/approach.webp" width="1672" height="941"/>
+ <rect x="1075" y="220" width="245" height="520" rx="4" stroke="#ffdc47" stroke-width="5"/>
+ <rect x="1072" y="153" width="148" height="67" rx="4" fill="#ffdc47"/><text x="1097" y="203" font-size="48" font-weight="650" fill="#473108">目标</text>
+ <circle cx="1125" cy="737" r="13" fill="#ffda27" stroke="white" stroke-width="4"/>
+ <rect x="841" y="614" width="204" height="200" rx="5" stroke="#ff6749" stroke-width="5"/>
+ <path d="M840 617v-62h201v62Z" fill="#c43317"/><text x="866" y="602" fill="white" font-weight="650" font-size="46">障碍物</text>
+</svg></div>
+</a></div>
+</section>
+<section id="lab" class="lab-area"><div class="wrap">
+<div class="labtop"><div class="heading"><div class="kicker">HANDS-ON LAB</div><h2>互动实验室</h2></div>
+<div class="split" role="tablist" aria-label="选择实验">
+<button id="tRL" role="tab" aria-selected="true" aria-controls="viewRL" data-tab="rl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c2-6-1-9 0-12 1-4 6-3 6 1l-1 9Zm1 3 3-1v2l-3 1Zm10-6c-1-4-1-6 0-8 3-3 7-1 7 3 0 2-2 4-2 7Zm1 3 4 1-1 2-3-1Z"/></svg> RL 步态训练</button>
+<button id="tAG" role="tab" aria-selected="false" aria-controls="viewAG" data-tab="agent" tabindex="-1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="17" cy="5" r="3"/><circle cx="17" cy="19" r="3"/><path d="m7.6 10.4 6.8-3.9M7.6 13.6l6.8 3.9M17 8v8"/></svg> Agentic 决策</button>
+</div></div>
+<div id="viewRL" role="tabpanel" aria-labelledby="tRL">
+<p class="lab-caption">怎样才能走得快，又停得稳？调节奖励，拖动曲线，看看身体前倾时膝盖怎样弯曲。</p>
+<div id="rl-lab" aria-label="步态分析实验">
+  <div class="rl-title">
+    <strong>步态分析实验</strong><span>走到橙线，在那里站稳</span>
+    <span class="rl-badge">教学模拟</span>
+  </div>
+  <div class="rl-demo">
+    <div class="rl-stage">
+      <svg class="rl-track" viewBox="0 0 720 380" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="rl-floor" x2="0" y2="1"><stop stop-color="#ecedf0"/><stop offset=".42" stop-color="#f9fafb"/><stop offset="1" stop-color="#f1f2f3"/></linearGradient>
+          <linearGradient id="rl-finish" x2="0" y2="1"><stop stop-color="#ff8c47"/><stop offset="1" stop-color="#ff621d"/></linearGradient>
+          <path id="rl-chevron" d="M0 0l6 3-6 3" fill="none" stroke="currentColor" stroke-width="2"/>
+        </defs>
+        <path d="M0 229H720V380H0Z" fill="url(#rl-floor)"/>
+        <g fill="none" stroke="#10243c" stroke-opacity=".09">
+          <path d="M0 229H720M0 244H720M0 266H720M0 297H720M0 340H720M0 378H720"/>
+          <path d="M10 229L-260 380M60 229L-170 380M110 229L-80 380M160 229L10 380M210 229L96 380M260 229L184 380M310 229L272 380M360 229V380M410 229L448 380M460 229L536 380M510 229L624 380M560 229L710 380M610 229L798 380M660 229L886 380"/>
+        </g>
+        <path d="M0 258H720M0 343H720" fill="none" stroke="white" stroke-width="3"/>
+        <path d="M177 256L95 346" stroke-width="3" stroke="#a5afbc" stroke-dasharray="6 5"/>
+        <path d="M470 242H486L563 354H541Z" fill="url(#rl-finish)"/>
+        <path id="rl-arrived" d="M470 242H486L563 354H541Z" fill="#08806c"/>
+        <g color="#bdc5ce">
+          <use href="#rl-chevron" x="197" y="316"/><use href="#rl-chevron" x="245" y="316"/>
+          <use href="#rl-chevron" x="293" y="316"/><use href="#rl-chevron" x="341" y="316"/>
+          <use href="#rl-chevron" x="389" y="316"/><use href="#rl-chevron" x="437" y="316"/>
+        </g>
+      </svg>
+      <div class="rl-target">目标线</div>
+      <div class="rl-actor" aria-hidden="true">
+        <div class="rl-shadow"></div>
+        <div class="rl-window"><img id="rl-frame" src="assets/rl/a.webp" alt="" draggable="false"></div>
+      </div>
+
+      <div class="rl-stage-top">
+        <div class="rl-state"><span class="rl-dot"></span><span id="rl-state">步态示例</span></div>
+        <div class="rl-motion">前进位移 <b id="rl-distance">0.0</b> 厘米</div>
+      </div>
+    </div>
+    <div class="rl-analysis">
+      <div class="rl-series">
+        <span>躯干俯仰角 <b id="rl-pitch">—</b></span>
+        <span>左膝关节角 <b id="rl-knee">—</b></span>
+        <span>仿真记录</span>
+      </div>
+      <div class="rl-chart">
+        <div id="rl-ruler" aria-hidden="true"></div>
+        <svg viewBox="0 0 600 108" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 4H600M0 29H600M0 79H600M0 104H600M150 4V104M300 4V104M450 4V104" stroke="#e7ecf1" stroke-dasharray="4 4" fill="none"/>
+          <path d="M0 54H600" stroke="#cad4de"/>
+          <path id="rl-knee-line" stroke="#32659c" fill="none"/>
+          <path id="rl-pitch-line" stroke="#f45a19" fill="none"/>
+        </svg>
+        <div id="rl-cursor"><i></i><i></i></div>
+        <input id="rl-scrub" aria-label="拖动查看各时刻的姿态" type="range" min="0" max="35" step="1" value="0">
+      </div>
+      <div class="rl-playline">
+        <button type="button" id="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L19 12Z" fill="currentColor"/></svg><span>回放</span></button>
+        <span id="rl-clock"></span><span>拖动曲线查看动作</span>
+      </div>
+    </div>
+  </div>
+  <div class="rl-settings">
+    <div class="rl-head">
+      <strong>奖励权重</strong>
+      <button type="button" id="rl-reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4.5 11a8 8 0 1 1 1.8 6"/></svg>重置</button>
+    </div>
+    <div class="rl-field">
+      <label for="rl-move">走到目标 <span>越快到线越好</span><output for="rl-move" id="rl-move-value">8</output></label>
+      <input id="rl-move" type="range" min="0" max="10" step="1" value="8">
+    </div>
+    <div class="rl-field">
+      <label for="rl-stop">停得稳 <span>身体晃动越小越好</span><output for="rl-stop" id="rl-stop-value">2</output></label>
+      <input id="rl-stop" type="range" min="0" max="10" step="1" value="2">
+    </div>
+    <button type="button" id="rl-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.8v14.4L19 12Z" fill="currentColor"/></svg><span>开始 4 轮模拟</span></button>
+    <div class="rl-results">
+      <div class="rl-head"><strong>策略得分</strong><span id="rl-hint">前三轮比较，第四轮复试</span></div>
+      <div class="rl-rounds" role="group" aria-label="完成后选择轮次回放">
+        <button type="button" disabled><span>第 1 轮</span><strong>—</strong><i><i></i></i><b>—</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l11-7Z"/></svg></button>
+        <button type="button" disabled><span>第 2 轮</span><strong>—</strong><i><i></i></i><b>—</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l11-7Z"/></svg></button>
+        <button type="button" disabled><span>第 3 轮</span><strong>—</strong><i><i></i></i><b>—</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l11-7Z"/></svg></button>
+        <button type="button" disabled><span>第 4 轮</span><strong>—</strong><i><i></i></i><b>—</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l11-7Z"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="rl-feedback" aria-live="polite" aria-atomic="true">
+    <strong id="rl-verdict">从动作到策略</strong>
+    <p id="rl-tip">机器人感知身体倾斜，调整关节。强化学习利用每次尝试的奖励，逐步改进行走策略。</p>
+  </div>
+</div>
+
+<details class="understand">
+<summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v17h17M9 15v-5m5 5V6m5 9v-3"/></svg> 看懂奖励和得分 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-8-8h16"/></svg></summary>
+<div class="insight">
+<div><h3>你的奖励规则</h3><p id="score-split"></p><div class="ratio"><span></span></div><p id="score-example"></p></div>
+<div><h3>从试错中学习</h3><p>在 MuJoCo 仿真环境中，机器人反复尝试迈步。每一次，训练算法都会根据奖励调整控制关节的策略，让高回报的动作更可能再次出现。</p><p>这里用几段预先录制的仿真动作演示。前三轮给不同走法打分，第四轮重试最高分的走法。</p></div>
+</div>
+</details>
+</div>
+<div id="viewAG" role="tabpanel" aria-labelledby="tAG" hidden>
+<p class="lab-caption">大模型（LLM）根据指令和画面选择动作。试着换一句系统提示词，观察它遇到红球时的决定。</p>
+<div class="ag-lab">
+ <div class="rl-title"><strong>提示词对照实验</strong><span>从一张照片到下一个动作</span><span class="rl-badge">离线教学模拟</span></div>
+ <div class="ag-left">
+  <div class="ag-frame">
+   <img id="ag-photo" alt="教室中蓝色椅子右边有一面黄旗">
+   <div class="ag-bboxes" aria-hidden="true"></div>
+   <div class="ag-fnumber"><i></i><span id="ag-fnumber">相机画面 01</span></div>
+   <button id="ag-switch" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><span>隐藏标注</span></button>
+  </div>
+  <div class="ag-map">
+   <div class="ag-key"><strong>俯视地图</strong><span>行走轨迹</span><span>计划路线</span></div>
+   <svg width="680" height="153" viewBox="0 0 680 153" class="ag-world" role="img" aria-label="示意地图。左侧为起点，右侧是黄旗，蓝椅和红球是障碍物。">
+    <defs>
+     <pattern id="ag-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#dde6ef"/></pattern>
+     <linearGradient id="ag-field"><stop stop-color="#286ddd" stop-opacity=".24"/><stop offset="1" stop-color="#286ddd" stop-opacity=".02"/></linearGradient>
+    </defs>
+    <rect x="0" y="0" width="680" height="153" fill="url(#ag-grid)"/>
+    <g id="ag-chair"><rect x="362" y="13" width="76" height="41" rx="9" fill="#e5eefc" stroke="#91afe2" stroke-width="1.4"/><rect x="365" y="16" width="70" height="35" rx="7" fill="#e0ebfc" stroke="#91afe2" stroke-dasharray="4 3"/><text x="400" y="40" fill="#245fbb">蓝椅</text></g>
+    <g fill="none" stroke-linecap="round">
+      <path id="ag-history" stroke="#98a9bc" stroke-width="3" stroke-dasharray="3 7"/>
+      <path id="ag-route" stroke="#2964c6" stroke-width="3.3" stroke-dasharray="8 8"/>
+      <path id="ag-done" stroke="#088678" stroke-width="4.5"/>
+    </g>
+    <g id="ag-ball" visibility="hidden"><circle cx="346" cy="81" r="30" fill="#f5633612" stroke="#df603d" stroke-dasharray="5 4"/><circle cx="346" cy="81" r="10" fill="#ed502f" stroke="#fff" stroke-width="2.3"/><text x="317" y="47" fill="#bc3b1c">红球</text></g>
+    <circle cx="64" cy="81" r="5.5" fill="#0a8179"/><text x="64" y="122">起点</text>
+    <g id="ag-target"><circle cx="594" cy="81" r="25" fill="#ffbf1424" stroke="#dd9715" stroke-dasharray="4 4"/><path d="M594 81V49" stroke="#553d1c" stroke-width="2.8"/><path fill="#efaa06" d="M595 49h25v17h-25z"/><text x="594" y="131" fill="#82530b">黄旗</text></g>
+    <g id="ag-actor" transform="translate(64 81)"><path d="M0 0L93 -45Q117 0 93 45Z" fill="url(#ag-field)"/><circle r="19" fill="#1557ba" stroke="#fff" stroke-width="3"/><path d="M10 0 -7 -9 -4 0 -7 9Z" fill="white"/></g>
+   </svg>
+  </div>
+ </div>
+ <div class="ag-form">
+  <div class="ag-setting"><strong>任务指令</strong><button id="ag-reset"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 .8 6"/></svg> 重置</button></div>
+  <div class="ag-line">走到<select id="ag-flag" aria-label="选择目标旗帜"><option value="yellow">黄旗</option><option value="blue">蓝旗</option></select>旁，到了<select id="ag-finish" aria-label="选择到达后的动作"><option value="nod">点头回应</option><option value="stop">停下等待</option><option value="report">报告位置</option></select></div>
+  <label class="ag-switch"><input id="ag-block" type="checkbox" checked>途中出现红球</label>
+  <div class="ag-setting ag-policy"><strong>系统提示词</strong><span>选择一条规则</span></div>
+  <div id="ag-modes" role="group" aria-label="系统提示词">
+   <button data-policy="detour" aria-pressed="true"><i></i>有安全的绕行路线时，继续前进。</button>
+   <button data-policy="ask" aria-pressed="false"><i></i>发现新障碍，先停下询问我。</button>
+  </div>
+  <div class="ag-log" aria-live="polite" aria-atomic="true">
+   <div><strong id="ag-title"></strong><span id="ag-count"></span></div>
+   <p id="ag-say"></p><code id="ag-call"></code>
+   <div id="ag-ask" hidden><button id="ag-yes">同意绕行</button><button id="ag-no">结束任务</button></div>
+  </div>
+  <div class="ag-btns"><button id="ag-back" aria-label="上一步"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M13 4l8 8-8 8"/></svg></button><button id="ag-next"><span>下一步</span> <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l9 7-9 7Z"/></svg></button><button id="ag-auto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4v16l13-8Z"/></svg> <span>自动演示</span></button></div>
+ </div>
+ <div class="ag-strip" aria-label="决策循环"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>观察</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l7 7-7 7"/></svg><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4a2 2 0 1 0 0 4 2 2 0 1 0 0-4Zm2 2h9a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h13m-3-3 3 3-3 3"/></svg>规划</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l7 7-7 7"/></svg><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c2-6-1-9 0-12 1-4 6-3 6 1l-1 9Zm1 3 3-1v2l-3 1Zm10-6c-1-4-1-6 0-8 3-3 7-1 7 3 0 2-2 4-2 7Zm1 3 4 1-1 2-3-1Z"/></svg>行动</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l7 7-7 7"/></svg><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 .8 6"/></svg>反馈</span><p id="ag-hint">走完一步再看一眼。试试改变系统提示词，比较同一画面下的选择。</p></div>
+</div>
+
+<details class="understand">
+<summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg> 查看这一步的提示词和动作 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-8-8h16"/></svg></summary>
+<div class="insight">
+<div><h3>输入 · 它知道什么？</h3><p id="step-in"></p><p id="step-memory"></p></div>
+<div><h3>输出 · 它决定做什么？</h3><p id="step-out"></p><p>真机课上，Qwen 结合指令、图像和上一步的结果提出动作。程序检查参数，行走经确认后交给机载步态策略。</p></div>
+</div>
+</details>
+</div>
+<div class="lab-after"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7v.01"/></svg> 网页使用仿真记录与预设决策。到营后，每人用一台机器人做真机实验。</span><button class="text-action" id="another">切换到智能体实验 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M13 4l8 8-8 8"/></svg></button></div>
+</div></section>
+<section id="hardware" class="wrap block">
+ <div class="labtop"><div class="heading"><div class="kicker">INSIDE MICRODUCK</div><h2>拆开看，机器人怎样工作？</h2></div><span class="subline">课上每人一台 · HD1910 参考配置</span></div>
+ <div class="hw-layout">
+  <div class="hw-reader">
+    <button id="hw-photo" data-open="structure" aria-label="放大查看当前硬件实拍">
+      <img loading="lazy" src="assets/hardware/kit.webp" alt="HD1910 版 MicroDuck 套件平铺实拍">
+      <span class="hw-count">01 / 08</span><span class="hw-open"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg> 放大实拍</span>
+    </button>
+    <div class="hw-specs"><strong id="hw-code"></strong><span id="hw-detail"></span></div>
+  </div>
+  <div class="hw-body">
+    <div class="hw-options" role="group" aria-label="选择硬件">
+     <button class="hw-key" aria-pressed="true" aria-controls="hw-info" data-title="HD1910 版 MicroDuck" data-detail="先把零件按工作分开。相机和传感器负责观察，主控协调任务，舵机把动作变成真实的位移。" data-question="试着用手指在图中依次找出相机、主控和舵机，讲一讲它们怎样配合。" data-code="每人一台" data-spec="组装与调试"><img loading="lazy" src="assets/hardware/kit.webp" alt=""><span>整机套件</span></button>
+     <button class="hw-key" aria-pressed="false" aria-controls="hw-info" data-title="IMX219 相机模组" data-detail="相机传回一张图。程序用镜头的朝向和旗杆底端的位置，估计地面上目标的方位和距离。" data-question="把黄旗移远，比较两张图中旗杆底端的位置，再用尺子验证估计。" data-code="1280 × 720" data-spec="项目采集画面"><img loading="lazy" src="assets/hardware/camera.webp" alt=""><span>视觉输入</span></button>
+     <button class="hw-key" aria-pressed="false" aria-controls="hw-info" data-title="Radxa ZERO 3W" data-detail="机载主控运行运动策略。电脑端的智能体结合画面和大模型的建议选动作，再由机载控制程序驱动机器人。" data-question="区分两条命令。谁决定走向黄旗，谁决定膝盖该弯多少？" data-code="机载推理" data-spec="步态控制"><img loading="lazy" src="assets/hardware/controller.webp" alt=""><span>机载主控</span></button>
+     <button class="hw-key" aria-pressed="false" aria-controls="hw-info" data-title="躯干惯性测量单元" data-detail="独立的 IMU 用加速度计和陀螺仪感知身体运动。步态策略结合这些信号与关节状态，调整下一步。" data-question="对照步态实验的俯仰曲线，找到机器人开始失去平衡的时刻。" data-code="LSM6DSV16X" data-spec="加速度与角速度"><img loading="lazy" src="assets/hardware/imu.webp" alt=""><span>姿态感知</span></button>
+     <button class="hw-key" aria-pressed="false" aria-controls="hw-info" data-title="飞特 HD1910 总线舵机" data-detail="双腿各有 5 个舵机，头颈有 4 个。行走策略控制这 14 个关节，另一个舵机单独控制嘴部。" data-question="慢放一次迈步。找一找抬脚、落地时膝关节与脚踝怎样配合。" data-code="15 个舵机" data-spec="14 个姿态关节 + 1 个嘴部"><img loading="lazy" src="assets/hardware/servo.webp" alt=""><span>关节驱动</span></button>
+     <button class="hw-key" aria-pressed="false" aria-controls="hw-info" data-title="HAT 扩展板与扬声器" data-detail="扩展板连接供电、通信和音频。麦克风采集问题，大模型根据对话生成回复，语音系统再把文字读出来。" data-question="把系统提示词从“直接回答”改为“先给提示”，比较机器人怎样讲同一道题。" data-code="MEMS 麦克风" data-spec="4 Ω / 3 W 扬声器"><img loading="lazy" src="assets/hardware/audio.webp" alt=""><span>语音交互</span></button>
+     <button class="hw-key" aria-pressed="false" aria-controls="hw-info" data-title="舵机分线板 HUB V3" data-detail="分线板把总线接到各组舵机。机载程序沿总线发送关节目标，也能读取关节的实际位置。" data-question="沿着躯干里的线束找到左右腿，比较目标角度和实际关节角。" data-code="总线通信" data-spec="动作与状态回传"><img loading="lazy" src="assets/hardware/hub.webp" alt=""><span>总线连接</span></button>
+     <button class="hw-key" aria-pressed="false" aria-controls="hw-info" data-title="电池与取电板" data-detail="电池通过取电板为主控与舵机供电。控制程序持续检查电池状态，低电量时会中止动作。" data-question="查看同一次实验的行走与静止记录，比较电压和电量读数的变化。" data-code="NP-F550" data-spec="参考电池规格"><img loading="lazy" src="assets/hardware/power.webp" alt=""><span>电源模块</span></button>
+    </div>
+    <div id="hw-info" aria-live="polite"><h3 id="hw-title"></h3><p id="hw-desc"></p>
+     <div class="hw-question"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8m-6 0v7L4 19q-1 2 1.5 2h13Q21 21 20 19l-6-9V3M8 14h8"/></svg><div><b>动手试一试</b><p id="hw-exercise"></p></div></div>
+    </div>
+  </div>
+ </div>
+ <div class="hw-foot"><span>装配实拍与参考清单来自 Microduck-kissqy 项目。</span><a class="text-action" href="#lab">回到互动实验室 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></a></div>
+</section>
+<dialog id="structure" aria-labelledby="robot-title">
+ <div class="modal-head"><h2 id="robot-title"></h2><button class="close" data-close aria-label="关闭硬件实拍"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+ <figure><img id="hw-large" alt="硬件细节"></figure>
+ <div class="hw-browse"><button id="part-back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M13 4l8 8-8 8"/></svg> 上一项</button><span class="hw-count">01 / 08</span><button id="part-next">下一项 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M13 4l8 8-8 8"/></svg></button></div>
+</dialog>
+
+<section id="days" class="wrap block">
+<div class="labtop"><div class="heading"><div class="kicker">CAMP SCHEDULE</div><h2>三天，从零件到作品</h2></div><span class="subline">拟定日程 · 个人实践 · 同伴互测</span></div>
+<div class="days-layout">
+<figure class="scene">
+<img loading="lazy" alt="组装 MicroDuck 的头部和关节" src="assets/assembly.webp" id="day-image">
+<figcaption><b id="day-count">01 / 03</b><span>课程场景示意</span></figcaption>
+</figure>
+<div class="daylist">
+<article class="day on">
+<h3><button class="day-btn" aria-expanded="true" aria-controls="day1"><span>DAY 01</span>组装机器人，训练第一步 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-8-8h16"/></svg></button></h3>
+<div id="day1" class="day-desc">
+<p><b>上午</b>组装自己的机器人。找到相机、姿态传感器与舵机，观察身体前倾时传感器读数的变化。</p>
+<p><b>下午</b>进入模拟训练场，给走得稳、停得准的动作加分。对比两次训练，记录变化。</p>
+<strong><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12 3 3 6-6"/></svg> 一份步态训练记录</strong></div></article>
+<article class="day">
+<h3><button class="day-btn" aria-expanded="false" aria-controls="day2"><span>DAY 02</span>和 AI 来一场找旗挑战 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-8-8h16"/></svg></button></h3>
+<div id="day2" class="day-desc" hidden>
+<p><b>上午</b>从相同起点，你和大模型 Qwen 分别看图指路。对照指令、画面和行动记录，找出第一次分歧。</p>
+<p><b>下午</b>修改系统提示词，让机器人在看不清时先询问。和同学交换指令，测试换种说法能否找到黄旗。</p>
+<strong><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12 3 3 6-6"/></svg> 自己的提示词与人机对比记录</strong></div></article>
+<article class="day">
+<h3><button class="day-btn" aria-expanded="false" aria-controls="day3"><span>DAY 03</span>设计你的 AI 伙伴 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-8-8h16"/></svg></button></h3>
+<div id="day3" class="day-desc" hidden>
+<p><b>上午</b>从英语陪练、数学助教等场景中选一个。设计机器人怎样提问、什么时候给提示。</p>
+<p><b>下午</b>邀同学试用，改进回答和动作。展示自己的作品，讲讲哪次失败改变了你们的设计。</p>
+<strong><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12 3 3 6-6"/></svg> 一份能现场演示的个人作品</strong></div></article>
+</div></div>
+</section>
+<section class="faq" id="faq"><div class="wrap faq-grid">
+<div class="heading"><div class="kicker">FAQ</div><h2>常见问题</h2><p>学生和家长关心的事</p></div>
+<div class="questions">
+<details><summary>没写过代码，也能参加吗？<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-8-8h16"/></svg></summary><p>课程从动手组装、观察和描述任务开始。强化学习用调整奖励来理解，智能体用自然语言提示词来控制。互动实验可以直接在本页体验，无需安装软件。</p></details>
+<details><summary>怎样学会给大模型写提示词？<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-8-8h16"/></svg></summary><p>先区分任务和规则。“走到黄旗旁”是任务，“发现新障碍先问我”是规则。课上用 Qwen3-VL-Plus 看图，把新旧提示词放在同一场景下测试。请同学换个说法再试，检查它是否仍能遵守规则。</p></details>
+<details><summary>强化学习和 Agentic AI 有什么区别？<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-8-8h16"/></svg></summary><p>强化学习解决“怎么走”。机器人尝试不同动作，用奖励改进步态。智能体解决“往哪儿走”。它根据任务和相机画面选动作，走完一步再观察，发现障碍就调整计划。</p></details>
+<details><summary>课上真的能让机器人走起来吗？<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-8-8h16"/></svg></summary><p>你会先在仿真里练习，再由老师带着做真机测试。老师设置速度和活动范围，行走前要先确认。看不清路线就停下复查。</p></details>
+<details><summary>每个人都能独立操作吗？<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-8-8h16"/></svg></summary><p>上课期间每位学生使用一台 MicroDuck，亲手组装、调试、写提示词并展示个人作品。互测时，同学会用不同说法给你的机器人出题。</p></details>
+<details><summary>时间、地点和费用怎么安排？<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-8-8h16"/></svg></summary><p>活动地点为清华大学，为期三天。具体日期、校内集合地点、适合年级、费用与报名渠道待公布。网页中的日程为拟定方案。</p></details>
+</div></div></section>
+<section class="wrap end" id="join"><div class="invite"><div><span>MICRODUCK &nbsp; / &nbsp; WINTER CAMP</span><h2>这个寒假，<span class="breakline">来清华一起造机器人</span></h2><p>清华大学 · 三天实践 · 每人一台</p></div>
+<button class="pill orange" data-open="info">查看报名信息 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div></section>
+</main>
+<footer class="foot"><div class="wrap"><a class="brand" href="#home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 47" aria-hidden="true"><path d="M3 32C3 13 12 3 29 3s26 9 27 28v5H3Z" fill="white" stroke="#11243b" stroke-width="4.5" stroke-linejoin="round"/><path d="M3 34h53v6q0 4-4 4H7q-4 0-4-4Z" fill="#ff6a17" stroke="#11243b" stroke-width="3.8" stroke-linejoin="round"/><circle cx="25" cy="20" r="12" fill="#ff6416"/><circle cx="25" cy="20" r="7.6" fill="#10243c"/><circle cx="22.5" cy="17.5" r="2.4" fill="white"/><rect x="41" y="20" width="8" height="4" rx="2" fill="#11243b"/></svg>MicroDuck</a><div class="f-links"><button data-open="credits">课程与素材说明</button><a href="#home">回到顶部 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></a></div></div></footer>
+<dialog id="movie" aria-label="MicroDuck 宣传片">
+<div class="modal-head"><strong>MicroDuck · 营地宣传片</strong><button class="close" data-close aria-label="关闭视频"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<video controls playsinline preload="none" poster="assets/campus.webp" id="reel" aria-label="MicroDuck 宣传片，片中含中文字幕"></video>
+<div class="chapters"><button data-seek="0">开场</button><button data-seek="29">强化学习</button><button data-seek="67">智能体</button><button data-seek="120">课堂问答</button><button data-seek="151">课堂安全</button></div>
+</dialog>
+<dialog id="info" aria-labelledby="apply-title">
+<div class="modal-head"><h2 id="apply-title">营期与报名</h2><button class="close" data-close aria-label="关闭"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<div class="dialog-body">
+<div class="facts"><p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.4-8 12-8 12S4 15.4 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.9"/></svg><span>活动地点</span><b>清华大学</b></p><p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6M17 2v6M3 11h18M7.5 16H8m3.7 0h.5m3.7 0h.5"/></svg><span>活动时长</span><b>寒假 · 3 天</b></p><p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M1.5 21v-1a7.5 5.5 0 0 1 15 0v1M16 4c4 0 5 7 0 8m2 3c3 1 4 2 4 6"/></svg><span>课上设备</span><b>每人一台</b></p></div>
+<p class="note">具体日期、集合地点、适合年级、费用与正式报名渠道将另行公布。</p>
+
+<div class="info-tools"><a href="assets/Camp.pdf" class="pill soft" download="MicroDuck-寒假营-课程单.pdf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4m-8-12v12m-5-5 5 5 5-5"/></svg> 下载课程单</a><button class="pill soft" id="copy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5Q3 3 3 5v9a1 1 0 0 0 1 1h1"/></svg> 复制营期信息</button></div>
+<textarea readonly id="copyText" hidden aria-label="营期信息"></textarea></div></dialog>
+<dialog id="credits" aria-labelledby="source-title"><div class="modal-head"><h2 id="source-title">课程与素材说明</h2><button class="close" data-close aria-label="关闭"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<div class="dialog-body smallcopy">
+<p>清华大学为活动地点。日程与设备安排依据教学方案拟定，正式安排以开营通知为准。</p>
+<p>首屏、日程及实验相机画面为生成或合成的教学示意。网页在本机运行教学模拟，不调用云端大模型或控制实体机器人。步态动画采用项目的仿真序列。</p>
+<p>MicroDuck 三维模型由 <a href="https://github.com/pollen-robotics/microduck_rl/tree/8d0db74916a4f833d1d9b95d6a1d7f4d13b9d5ec" target="_blank" rel="noreferrer">Pollen Robotics</a> 提供，按项目外观调整配色与姿态。模型许可含非商业限制。片头现场镜头来自 NVIDIA，视频为项目样片。</p>
+<p>硬件实拍来自 <a href="https://github.com/kissqy/Microduck-kissqy/tree/97170fab7b9fb6570bedac6de0569c04c3eb43bf/docs/assets" target="_blank" rel="noreferrer">Microduck-kissqy 装配资料</a>。网页使用 Noto Sans SC 字体。<a href="assets/Notes.txt" download="MicroDuck-素材说明.txt">下载素材与授权说明</a></p>
+</div></dialog>
+<div class="toast" role="status"></div>
+
+<script src="camp.js"></script>
+</body></html>
