@@ -514,6 +514,15 @@ movie.querySelector('.film-direct').addEventListener('click',()=>{
  video.pause();
  filmMessage();
 });
+const quality=$('#film-quality');
+quality.value=video.getAttribute('src');
+quality.onchange=()=>{
+ const position=queuedSeek??(video.ended?0:video.currentTime);
+ const source=quality.value;
+ movie.querySelector('.film-direct').href=source;
+ video.src=source;
+ startFilm(position);
+};
 video.onloadedmetadata=seekFilm;
 video.onplaying=()=>filmMessage();
 video.onwaiting=filmWaiting;

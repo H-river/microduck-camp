@@ -149,7 +149,7 @@ dialog::backdrop{background:#0817299f;backdrop-filter:blur(7px)}
 #movie .modal-head{padding:10px 16px;gap:10px}
 #movie .modal-head strong{font-size:clamp(14px,3.8vw,17px)}
 #movie .close{flex-shrink:0}
-.film-direct{margin-left:auto;font-size:14px;white-space:nowrap;color:#ffd1ab;padding:10px 0}
+.film-direct{font-size:14px;white-space:nowrap;color:#ffd1ab;padding:10px 0}
 .film-direct:hover{text-decoration:underline}
 #film-note{padding:10px 12px 0;color:#fff;font-size:14px;text-align:center}
 #film-retry{color:#ffd1ab;padding:4px 8px;text-decoration:underline}
@@ -617,3 +617,11 @@ nav{gap:11px}nav a{font-size:13px}
 #hw-large{height:59dvh}
 .hw-browse{padding-inline:15px}
 }
+
+#film-quality{margin-left:auto;cursor:pointer;border:1px solid #ffffff45;border-radius:9px;background:#172f4c;color:#fff;font:inherit;font-size:14px;padding:7px 5px}
+@media(max-width:460px){
+ #movie .modal-head{gap:7px;padding:9px}
+ #movie .modal-head strong{font-size:13px}
+ .film-direct,#film-quality{font-size:12px}
+}
+@media(max-width:355px){#movie .modal-head strong{display:none}#film-quality{margin-left:0}#movie .modal-head{justify-content:space-between}}
