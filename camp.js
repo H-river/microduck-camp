@@ -510,6 +510,10 @@ function startFilm(seconds=null,reload=false){
   else filmMessage('无法播放，请重试或单独打开视频。',true);
  });
 }
+movie.querySelector('.film-direct').addEventListener('click',()=>{
+ video.pause();
+ filmMessage();
+});
 video.onloadedmetadata=seekFilm;
 video.onplaying=()=>filmMessage();
 video.onwaiting=filmWaiting;
