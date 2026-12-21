@@ -7,7 +7,7 @@
 <link rel="icon" href="assets/icon.svg">
 <link rel="preload" href="assets/camp.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=mp4-1">
 </head>
 <body>
 <a class="skip" href="#home">跳至正文</a>
@@ -29,7 +29,7 @@
 <div class="details"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.4-8 12-8 12S4 15.4 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.9"/></svg>清华大学</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6M17 2v6M3 11h18M7.5 16H8m3.7 0h.5m3.7 0h.5"/></svg>寒假 · 3 天</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M1.5 21v-1a7.5 5.5 0 0 1 15 0v1M16 4c4 0 5 7 0 8m2 3c3 1 4 2 4 6"/></svg>每人一台</span></div>
 <div class="row intro-cta">
 <a class="pill orange" href="#courses">探索课程 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 13l8 8 8-8"/></svg></a>
-<button class="pill light" data-open="movie"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><path d="M10 8.7v6.6l5.2-3.3Z" fill="currentColor" stroke-width="1.3"/></svg> 观看宣传片 <small>02:58</small></button>
+<a class="pill light" data-open="movie" href="assets/Camp.mp4" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><path d="M10 8.7v6.6l5.2-3.3Z" fill="currentColor" stroke-width="1.3"/></svg> 观看宣传片 <small>02:58</small></a>
 </div>
 </div>
 </div>
@@ -311,8 +311,9 @@
 </main>
 <footer class="foot"><div class="wrap"><a class="brand" href="#home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 47" aria-hidden="true"><path d="M3 32C3 13 12 3 29 3s26 9 27 28v5H3Z" fill="white" stroke="#11243b" stroke-width="4.5" stroke-linejoin="round"/><path d="M3 34h53v6q0 4-4 4H7q-4 0-4-4Z" fill="#ff6a17" stroke="#11243b" stroke-width="3.8" stroke-linejoin="round"/><circle cx="25" cy="20" r="12" fill="#ff6416"/><circle cx="25" cy="20" r="7.6" fill="#10243c"/><circle cx="22.5" cy="17.5" r="2.4" fill="white"/><rect x="41" y="20" width="8" height="4" rx="2" fill="#11243b"/></svg>MicroDuck</a><div class="f-links"><button data-open="credits">课程与素材说明</button><a href="#home">回到顶部 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></a></div></div></footer>
 <dialog id="movie" aria-label="MicroDuck 宣传片">
-<div class="modal-head"><strong>MicroDuck · 营地宣传片</strong><button class="close" data-close aria-label="关闭视频"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
-<video controls playsinline preload="none" poster="assets/campus.webp" id="reel" aria-label="MicroDuck 宣传片，片中含中文字幕"></video>
+<div class="modal-head"><strong>MicroDuck · 营地宣传片</strong><a class="film-direct" href="assets/Camp.mp4" target="_blank" rel="noopener">单独打开 ↗</a><button class="close" data-close aria-label="关闭视频"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<video controls playsinline webkit-playsinline preload="none" src="assets/Camp.mp4" poster="assets/campus.webp" id="reel" aria-label="MicroDuck 宣传片，片中含中文字幕"></video>
+<div id="film-note" role="status" hidden><span></span> <button type="button" id="film-retry" hidden>重试</button></div>
 <div class="chapters"><button data-seek="0">开场</button><button data-seek="29">强化学习</button><button data-seek="67">智能体</button><button data-seek="120">课堂问答</button><button data-seek="151">课堂安全</button></div>
 </dialog>
 <dialog id="info" aria-labelledby="apply-title">
@@ -332,5 +333,5 @@
 </div></dialog>
 <div class="toast" role="status"></div>
 
-<script src="camp.js"></script>
+<script src="camp.js?v=mp4-1"></script>
 </body></html>

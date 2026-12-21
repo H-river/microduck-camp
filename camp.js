@@ -475,51 +475,53 @@ all('.questions details').forEach(q=>q.addEventListener('toggle',()=>{
  if(q.open)all('.questions details').forEach(o=>{if(o!==q)o.open=false})
 }));
 const movie=$('#movie'),video=$('#reel'),chapters=all('[data-seek]');
-// Keep the original MP4 bytes in ordered chunks so each file can be uploaded independently.
-const filmStatus=movie.querySelector('.modal-head strong');
-const filmTitle=filmStatus.textContent;
-const filmParts=new Array(16);
-let loadingFilm=false, queuedSeek=null;
-async function startFilm(seconds=null){
- if(seconds!==null)queuedSeek=seconds;
- if(loadingFilm)return;
- if(!video.getAttribute('src')){
-  loadingFilm=true;
-  try{
-   let next=0,loaded=filmParts.filter(Boolean).length;
-   const progress=()=>{filmStatus.textContent='宣传片加载中 · '+Math.round(loaded*100/filmParts.length)+'%'};
-   progress();
-   async function worker(){
-    while(next<filmParts.length){
-     const i=next++;
-     if(filmParts[i])continue;
-     const url='assets/film/part-'+String(i).padStart(2,'0')+'.bin';
-     const response=await fetch(url);
-     if(!response.ok)throw new Error('Video part unavailable');
-     const data=await response.blob();
-     if(data.size!==(i===15?910292:1440000))throw new Error('Incomplete video part');
-     filmParts[i]=data;loaded++;progress();
-    }
-   }
-   const results=await Promise.allSettled(Array.from({length:4},worker));
-   if(results.some(r=>r.status==='rejected'))throw new Error('Missing video parts');
-   video.src=URL.createObjectURL(new Blob(filmParts,{type:'video/mp4'}));
-   filmParts.fill(null);
-   filmStatus.textContent=filmTitle;
-  }catch{
-   filmStatus.textContent='加载失败，点下方章节重试';
-   return;
-  }finally{loadingFilm=false}
- }
- if(!movie.open)return;
- if(queuedSeek!==null){video.currentTime=queuedSeek;queuedSeek=null}
- else if(video.ended)video.currentTime=0;
- video.play().catch(()=>{if(movie.open&&video.paused)filmStatus.textContent='点击视频中的播放键开始观看'});
+const filmNote=$('#film-note'),filmRetry=$('#film-retry');
+let queuedSeek=null,filmTimer;
+function filmMessage(text='',retry=false){
+ clearTimeout(filmTimer);
+ filmNote.hidden=!text;
+ filmNote.querySelector('span').textContent=text;
+ filmRetry.hidden=!retry;
 }
-video.onplaying=()=>{filmStatus.textContent=filmTitle};
+function filmWaiting(){
+ clearTimeout(filmTimer);
+ filmTimer=setTimeout(()=>{
+  if(movie.open&&!video.error&&video.readyState<3)filmMessage('视频加载较慢，可稍候或单独打开。',true);
+ },6500);
+}
+function seekFilm(){
+ if(queuedSeek!==null&&video.readyState>=1){
+  video.currentTime=queuedSeek;
+  queuedSeek=null;
+ }
+}
+function startFilm(seconds=null,reload=false){
+ filmMessage();
+ if(seconds!==null)queuedSeek=seconds;
+ else if(video.ended)queuedSeek=0;
+ if(reload||video.error)video.load();
+ seekFilm();
+ filmWaiting();
+ // Keep play() in the original click handler for mobile browsers.
+ const attempt=video.play();
+ if(attempt)attempt.catch(error=>{
+  if(!movie.open||error.name==='AbortError')return;
+  if(error.name==='NotAllowedError')filmMessage('请点视频中的播放键继续。');
+  else filmMessage('无法播放，请重试或单独打开视频。',true);
+ });
+}
+video.onloadedmetadata=seekFilm;
+video.onplaying=()=>filmMessage();
+video.onwaiting=filmWaiting;
+video.onerror=()=>{if(movie.open)filmMessage('视频加载失败，请重试或单独打开。',true)};
+filmRetry.onclick=()=>startFilm(queuedSeek??video.currentTime,true);
 video.ontimeupdate=()=>chapters.forEach((b,i)=>b.classList.toggle('active',+b.dataset.seek<=video.currentTime&&(!chapters[i+1]||+chapters[i+1].dataset.seek>video.currentTime)));
 chapters.forEach(b=>b.onclick=()=>startFilm(+b.dataset.seek));
-all('[data-open]').forEach(trigger=>trigger.onclick=()=>{
+all('[data-open]').forEach(trigger=>trigger.onclick=e=>{
+ if(trigger.dataset.open==='movie'){
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!movie.showModal)return;
+  e.preventDefault();
+ }
  expandMenu(false);
  const dialog=document.getElementById(trigger.dataset.open);
  dialog.showModal();document.body.classList.add('frozen');dialog.scrollTop=0;
@@ -531,7 +533,7 @@ all('dialog').forEach(d=>{
   const r=d.getBoundingClientRect();
   if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close();
  });
- d.addEventListener('close',()=>{if(d===movie){queuedSeek=null;video.pause()}document.body.classList.remove('frozen')});
+ d.addEventListener('close',()=>{if(d===movie){queuedSeek=null;video.pause();filmMessage()}document.body.classList.remove('frozen')});
 });
 const invite='MicroDuck 具身智能寒假营\n活动地点：清华大学\n寒假三天，课上每人一台。\n第一天，组装与强化学习。第二天，编写提示词，让大模型根据画面找旗。第三天，个人作品展示与同伴互测。\n以上为拟定日程，具体日期、费用及报名方式另行公布。';
 const copy=$('#copy');

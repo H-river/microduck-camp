@@ -146,7 +146,13 @@ dialog::backdrop{background:#0817299f;backdrop-filter:blur(7px)}
 #movie{width:min(950px,94vw);background:#0f2138;color:#fff;border-radius:19px}
 #movie .close{background:#ffffff1a}
 #movie video{display:block;background:#000;width:100%;aspect-ratio:16/9;max-height:64dvh;object-fit:contain}
-#movie .modal-head{padding:12px 20px}
+#movie .modal-head{padding:10px 16px;gap:10px}
+#movie .modal-head strong{font-size:clamp(14px,3.8vw,17px)}
+#movie .close{flex-shrink:0}
+.film-direct{margin-left:auto;font-size:14px;white-space:nowrap;color:#ffd1ab;padding:10px 0}
+.film-direct:hover{text-decoration:underline}
+#film-note{padding:10px 12px 0;color:#fff;font-size:14px;text-align:center}
+#film-retry{color:#ffd1ab;padding:4px 8px;text-decoration:underline}
 .chapters{display:flex;justify-content:space-around;flex-wrap:wrap;padding:6px 8px}
 .chapters button{font-size:14px;font-weight:550;color:#c9d4e6;padding:10px}
 .chapters button:hover,.chapters button.active{color:#ff9c62}
